@@ -1,11 +1,12 @@
-import React, { useEffect } from 'react';
-import { Stack, useRouter, useSegments } from 'expo-router';
+// Dans app/_layout.tsx
 import { useFonts } from 'expo-font';
+import { Stack, useRouter, useSegments } from 'expo-router';
+import React, { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
 import { darkColors } from '../constants/theme';
-import { ThemeProvider } from '../context/themecontext';
 import { AuthProvider, useAuth } from '../context/AuthContext';
+import { ThemeProvider } from '../context/themecontext';
 
 // Ce composant interne gère la navigation une fois les contextes disponibles
 function RootLayoutNav() {
@@ -18,8 +19,12 @@ function RootLayoutNav() {
 
     const inTabsGroup = segments[0] === '(tabs)';
 
-    if (session && !inTabsGroup) {
-      // Si l'utilisateur est connecté et n'est pas dans les onglets,
+    // --- DÉBUT DE LA CORRECTION ---
+    // On vérifie si la destination est la page des paramètres
+    const isGoingToSettings = segments[0] === 'settings';
+
+    if (session && !inTabsGroup && !isGoingToSettings) {
+      // Si l'utilisateur est connecté, n'est pas dans les onglets ET ne va pas dans les paramètres,
       // on le redirige vers le tableau de bord.
       router.replace('/dashboard');
     } else if (!session && inTabsGroup) {
@@ -27,6 +32,8 @@ function RootLayoutNav() {
       // on le renvoie à l'écran de connexion.
       router.replace('/');
     }
+    // --- FIN DE LA CORRECTION ---
+
   }, [session, loading, segments, router]);
 
   // Affiche un écran de chargement pendant que la session est vérifiée
@@ -43,6 +50,9 @@ function RootLayoutNav() {
       <Stack initialRouteName="index" screenOptions={{ headerShown: false }}>
         <Stack.Screen name="index" />
         <Stack.Screen name="(tabs)" />
+        {/* --- LIGNE AJOUTÉE --- */}
+        {/* Il faut aussi déclarer l'écran settings ici pour que le routeur le connaisse */}
+        <Stack.Screen name="settings" /> 
         <Stack.Screen 
           name="addPost" 
           options={{ 

@@ -20,7 +20,7 @@ export const darkColors = {
   border: '#3D3A47',
 };
 
-// Les tailles et polices ne changent pas avec le thème
+// Les tailles ne changent pas avec le thème
 export const SIZES = {
   padding: 16,
   borderRadius: 12,
@@ -31,7 +31,7 @@ export const SIZES = {
   caption: 12,
 };
 
-// Note : On retire les couleurs d'ici, car elles seront dynamiques
+// Les polices ne changent pas avec le thème
 export const FONTS = {
   h1: { fontFamily: 'Poppins-Bold', fontSize: SIZES.h1 },
   h2: { fontFamily: 'Poppins-Bold', fontSize: SIZES.h2 },
